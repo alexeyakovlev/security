@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: security
+
+  datasource:
+    url: jdbc:h2:mem:oauthdb
+    driver-class-name: org.h2.Driver
+    username: alexey
+    password: password
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: Ov23li3r5R0hsIKLchJM
+            client-secret: 8bed117f964980124b23048eb56b080c7d7af0e8
+            scope: read:user,user:email
+            redirect-uri: "http://localhost:8080/login/oauth2/code/github"
+            client-name: GitHub
+        provider:
+          github:
+            authorization-uri: https://github.com/login/oauth/authorize
+            token-uri: https://github.com/login/oauth/access_token
+            user-info-uri: https://api.github.com/user
+            user-name-attribute: login
+
+  server:
+    port: 8080
+
+  logging:
+    level:
+      com.example.oauth2: DEBUG
+      org.springframework.security: INFO
+    file:
+      name: oauth2-app.log
+    pattern:
+      console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+      file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
